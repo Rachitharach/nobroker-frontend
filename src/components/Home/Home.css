@@ -4,33 +4,19 @@
     @apply flex w-full flex-col items-center bg-white pb-[25px] pt-[55px];
     box-sizing: border-box;
     font-family: "Source Sans 3", sans-serif;
-
 }
 
 /* HEADING */
 .home h1 {
-    @apply mb-[22px] text-center   text-[#777];
-    font-family: Source Sans Pro,sans-serif;
+    @apply mb-[22px] text-center text-[#777];
+    font-family: "Source Sans Pro", sans-serif;
     font-size: 28px;
     font-weight: 400;
 }
 
 /* GUARANTEE BANNER */
-
-/* 
-.guarantee span {
-    white-space: nowrap;
-}
-
-.guarantee-divider {
-    @apply text-[#999];
-} */
-
-
-
-/* Guarantee banner */
 .guarantee {
-    @apply flex items-center justify-center gap-[10px] ;
+    @apply flex items-center justify-center gap-[10px];
     font-family: "Source Sans Pro", sans-serif;
     font-size: 13px;
     font-weight: 400;
@@ -39,10 +25,10 @@
     line-height: 1.4;
     background-color: rgb(249, 243, 193);
 }
-.guarantee img{
+
+.guarantee img {
     height: 32px;
     width: 32px;
-    
 }
 
 .guarantee-icon {
@@ -62,7 +48,6 @@
     margin: 0 3px;
     line-height: 1;
 }
-
 
 /* SEARCH CONTAINER */
 .property-search {
@@ -101,20 +86,19 @@
     box-sizing: border-box;
 }
 
-.search-row select {
+.search-row .city-select {
     @apply border-0 border-r border-[#ddd] bg-white px-3 text-[15px] text-[#555];
+    flex: 0 0 169px;
     font-family: inherit;
 }
 
-.search-row .city-select :hover {
-    flex: 0 0 169px;
+.search-row .city-select:hover {
     background: #f3f1f1;
-
 }
 
 .search-row input {
-    @apply min-w-0 flex-1 border-0 bg-white px-[15px] text-[10px] text-[#555] outline-none;
-    font-family: Source Sans Pro,sans-serif;
+    @apply min-w-0 flex-1 border-0 bg-white px-[15px] text-[10px] text-[#696868] outline-none;
+    font-family: "Source Sans Pro", sans-serif;
     font-size: 16px;
 }
 
@@ -123,9 +107,10 @@
 }
 
 .search-btn {
-    @apply flex cursor-pointer items-center justify-center gap-2 border-0 bg-[#ff385c] text-base font-semibold text-white;
+    @apply flex cursor-pointer items-center justify-center gap-2 border-0 bg-[#ff385c] text-base font-light text-white;
     flex: 0 0 187px;
-    font-family: inherit;
+    font-family: "Source Sans Pro", sans-serif;
+    font-size: 16px;
 }
 
 .search-btn:hover {
@@ -133,7 +118,7 @@
 }
 
 .search-btn span {
-    font-size: 24px;
+    font-size: 20px;
     line-height: 1;
 }
 
@@ -162,6 +147,112 @@
     max-width: 190px;
 }
 
+/* BHK MULTI-SELECT DROPDOWN */
+.bhk-multiselect {
+    position: relative;
+    width: 190px;
+    min-width: 150px;
+    flex-shrink: 0;
+    font-family: inherit;
+}
+
+.bhk-dropdown-button {
+    width: 100%;
+    min-height: 42px;
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 2px;
+    color: #888;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.bhk-dropdown-button:hover {
+    border-color: #bbb;
+}
+
+.bhk-selected-values {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    text-align: left;
+    min-width: 0;
+}
+
+.bhk-chip {
+    padding: 4px 6px;
+    background: #eee;
+    color: #333;
+    border-radius: 2px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.bhk-chevron {
+    flex-shrink: 0;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.bhk-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 0;
+    width: 100%;
+    max-height: 250px;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #ddd;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    z-index: 100;
+    box-sizing: border-box;
+}
+
+.bhk-dropdown-option {
+    min-height: 41px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #444;
+    box-sizing: border-box;
+}
+
+.bhk-dropdown-option:hover {
+    background: #f3f3f3;
+}
+
+.bhk-dropdown-option input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: #009688;
+    cursor: pointer;
+}
+
+/* NEW BUILDER PROJECTS */
+.builder-option {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+    font-size: 13px;
+    color: #555;
+}
+
 /* PROPERTY OWNER SECTION */
 .owner-section {
     @apply mt-[45px] mb-[20px] flex flex-col items-center;
@@ -179,12 +270,14 @@
     @apply block w-[65px] border-t border-[#d5d5d5];
 }
 
-.owner-section button {
-    @apply cursor-pointer rounded-[2px] border-none bg-[#009688] px-[29px] py-[10px] text-[15px] text-white;
+/* Post Property Link styled as a button */
+.owner-section .post-btn {
+    @apply inline-block cursor-pointer rounded-[2px] border-none bg-[#009688] px-[29px] py-[10px] text-[15px] text-white;
     font-family: inherit;
+    text-decoration: none;
 }
 
-.owner-section button:hover {
+.owner-section .post-btn:hover {
     @apply bg-[#008577];
 }
 
@@ -212,11 +305,11 @@
     }
 
     .search-row .city-select {
-        flex-basis: 140px;
+        flex: 0 0 140px;
     }
 
     .search-btn {
-        flex-basis: 140px;
+        flex: 0 0 140px;
     }
 
     .filter-row select {
@@ -255,6 +348,7 @@
         flex: 0 0 100%;
         height: 45px;
         border-bottom: 1px solid #ddd;
+        box-sizing: border-box;
     }
 
     .search-row input {
@@ -284,6 +378,20 @@
         flex: 1 1 120px;
     }
 
+    .bhk-multiselect {
+        width: 100%;
+        max-width: 190px;
+        min-width: 120px;
+    }
+
+    .bhk-dropdown-button {
+        min-height: 38px;
+    }
+
+    .bhk-dropdown-menu {
+        max-height: 220px;
+    }
+
     .owner-section {
         @apply mt-9;
     }
@@ -300,8 +408,7 @@
         @apply text-sm;
     }
 
-    .owner-section button {
+    .owner-section .post-btn {
         @apply px-5 py-3 text-sm;
     }
 }
-

@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/Navbar/Navbar";
+import Profile from "./components/Navbar/Profile"
 import BuyerPlan from "./components/Navbar/BuyerPlan";
 import OwnerPlan from "./components/Navbar/OwnerPlan";
 import Home from "./components/Home/Home";
@@ -11,6 +12,11 @@ import Properties from "./Pages/Properties";
 import BuildersEnquire from "./components/Services/BildersEnquire";
 import Testimonials from "./components/Services/Testimonials";
 import InfoPage from "./components/Services/InfoPage";
+import Payment from "./Pages/Payment"
+import OwnerDetails from "./Pages/OwnerDetails"
+import CommercialTenantPlans from "./components/Navbar/CommercialTenantPlans"
+import Shortlist from "./components/Navbar/Shortlist"
+
 function App() {
     return (
         <BrowserRouter>
@@ -35,6 +41,7 @@ function App() {
                         </>
                     }
                 />
+                <Route path="/profile" element={<Profile />} />
 
                 <Route
                     path="/post-property"
@@ -80,7 +87,23 @@ function App() {
                             <InfoPage/>
                             </>
                     } />
-                        
+
+                    <Route path="/payment" element={<Payment />} />
+
+                      <Route
+                        path="/owner-details"
+                        element={<OwnerDetails />}
+                    />  
+
+                    <Route
+                        path="/commercial-tenant-plans"
+                        element={<CommercialTenantPlans />}
+                    />
+
+                    <Route
+                        path="/shortlist"
+                        element={<Shortlist />}
+                    />
 
 
             </Routes>

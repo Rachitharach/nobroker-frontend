@@ -102,7 +102,6 @@ function BuyerPlan() {
     return (
         <main className="buyer-plans-page">
 
-            {/* HERO SECTION */}
             <section className="buyer-plans-hero">
                 <h1>
                     Get Buyers Quickly.
@@ -114,7 +113,6 @@ function BuyerPlan() {
                 </p>
             </section>
 
-            {/* BENEFITS SECTION */}
             <section className="buyer-benefits">
                 <div className="buyer-benefit">
                     <img

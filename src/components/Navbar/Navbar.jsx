@@ -1,13 +1,95 @@
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./Navbar.css";
-import { Menu, CreditCard, X, ChevronDown } from "lucide-react";
-import { Link } from "react-router-dom";
+
+import {
+    Menu,
+    CreditCard,
+    X,
+    ChevronDown,
+    Heart
+} from "lucide-react";
+
+import {
+    Link,
+    useNavigate,
+    useLocation
+} from "react-router-dom";
+
+import NotificationsNoneIcon from '@mui/icons-material/NotificationsNone';
 
 function Navbar() {
-   const [menuOpen, setMenuOpen] = useState(false);
+    const navigate = useNavigate();
+
+    const [loggedInUser, setLoggedInUser] = useState(() => {
+        try {
+            return JSON.parse(localStorage.getItem("user")) || null;
+        } catch {
+            return null;
+        }
+    });
+    const [profileOpen, setProfileOpen] = useState(false);
+    const [menuOpen, setMenuOpen] = useState(false);
     const [commercialOpen, setCommercialOpen] = useState(false);
     const [contactOpen, setContactOpen] = useState(false);
+
+    const [myListingOpen, setMyListingOpen] = useState(false);
+
+    const [showPlanDropdown, setShowPlanDropdown] = useState(false);
+    
+    const location = useLocation();
+
+    const showFavoriteIcon = location.pathname !== "/";
+
+    const [favoriteCount, setFavoriteCount] = useState(() => {
+    return JSON.parse(localStorage.getItem("favorites") || "[]").length;
+});
+
+useEffect(() => {
+    const updateFavorites = () => {
+        const saved = JSON.parse(
+            localStorage.getItem("favorites") || "[]"
+        );
+
+                setFavoriteCount(saved.length);
+            };
+
+            window.addEventListener("favorites-updated", updateFavorites);
+
+            return () => {
+                window.removeEventListener("favorites-updated", updateFavorites);
+            };
+        }, []);
+
+    useEffect(() => {
+        function updateUser() {
+            try {
+                setLoggedInUser(JSON.parse(localStorage.getItem("user")) || null);
+            } catch {
+                setLoggedInUser(null);
+            }
+        }
+
+        window.addEventListener("auth-change", updateUser);
+        window.addEventListener("storage", updateUser);
+
+        return () => {
+            window.removeEventListener("auth-change", updateUser);
+            window.removeEventListener("storage", updateUser);
+        };
+    }, []);
+
+    function handleSignOut() {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        setLoggedInUser(null);
+        setProfileOpen(false);
+        navigate("/");
+    }
+
+    const [showCommercialPlanDropdown, setShowCommercialPlanDropdown] = useState(false);
+    const [showDashboardDropdown, setShowDashboardDropdown] = useState(false);
+
 
     return (
         <nav className="navbar">
@@ -25,6 +107,8 @@ function Navbar() {
             <div className="nav-right">
 
 
+
+
                 {/* Pay Tuition Fee */}
                 <Link to="/pay-tuition-fee" className="tuition-btn" target="_blank">
                     <CreditCard size={16} />
@@ -36,13 +120,268 @@ function Navbar() {
                    For Property Owners
                 </Link>
 
-                <Link to="/login" className="divider"> Sign up</Link>
+
+
+                {loggedInUser ? (
+                    <div className="profile-area">
+                       
+
+                        <div className="profile-container">
+                            <button
+                                type="button"
+                                id="profile-icon"
+                                className="profile-trigger"
+                                onClick={() => setProfileOpen((open) => !open)}
+                                aria-expanded={profileOpen}
+                            >
+                                <img
+                                    src="https://assets.nobroker.in/nb-new/public/MaterialIcons/accountCircle.svg"
+                                    alt="Profile"
+                                    className="profile-avatar"
+                                />
+                                <span className="profile-name">
+                                    {loggedInUser.name || "User"}
+                                </span>
+                                <ChevronDown
+                                    size={13}
+                                    className={profileOpen ? "profile-chevron open" : "profile-chevron"}
+                                />
+                            </button>
+
+                            {profileOpen && (
+                                <div id="profile-menu-dropdown" className="profile-dropdown">
+                                    <Link to="/profile" onClick={() => setProfileOpen(false)}>
+                                        Profile
+                                    </Link>
+                                    <button type="button" onClick={() => setProfileOpen(false)}>
+                                        My Chats
+                                    </button>
+                                    <div className="profile-plan-dropdown">
+                                        <button
+                                            type="button"
+                                            onClick={() => setShowPlanDropdown((prev) => !prev)}
+                                        >
+                                            My Plans
+                                            <span>{showPlanDropdown ? "▲" : "▼"}</span>
+                                        </button>
+
+                                        {showPlanDropdown && (
+                                            <div className="plan-dropdown-menu">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        setProfileOpen(false);
+                                                        setShowPlanDropdown(false);
+                                                        navigate("/tenant-plans");
+                                                    }}
+                                                >
+                                                    For Tenants
+                                                </button>
+
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        setProfileOpen(false);
+                                                        setShowPlanDropdown(false);
+                                                        navigate("/buyer-plans");
+                                                    }}
+                                                >
+                                                    For Buyers
+                                                </button>
+
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        setProfileOpen(false);
+                                                        setShowPlanDropdown(false);
+                                                        navigate("/owner-plans");
+                                                    }}
+                                                >
+                                                    For Owners
+                                                </button>
+
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        setProfileOpen(false);
+                                                        setShowPlanDropdown(false);
+                                                        navigate("/seller-plans");
+                                                    }}
+                                                >
+                                                    For Sellers
+                                                </button>
+                                            </div>
+                                        )}
+                                    </div>
+                                    <div className="profile-plan-dropdown">
+                                        <button
+                                            type="button"
+                                            onClick={() => setShowCommercialPlanDropdown((prev) => !prev)}
+
+                                        >
+                                            My Commercial Plan
+                                            <span>{showCommercialPlanDropdown ? "▲" : "▼"}</span>
+                                        </button>
+
+                                        {showCommercialPlanDropdown && (
+                                            <div className="plan-dropdown-menu">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        setProfileOpen(false);
+                                                        setShowCommercialPlanDropdown(false);
+                                                        navigate("/commercial-tenant-plans");
+                                                    }}
+                                                >
+                                                    For Tenants
+                                                </button>
+
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        setProfileOpen(false);
+                                                        setShowCommercialPlanDropdown(false);
+                                                        navigate("/owner-plans");
+                                                    }}
+                                                >
+                                                    For Owners
+                                                </button>
+
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        setProfileOpen(false);
+                                                        setShowCommercialPlanDropdown(false);
+                                                        navigate("/buyer-plans");
+                                                    }}
+                                                >
+                                                    For Buyers
+                                                </button>
+
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        setProfileOpen(false);
+                                                        setShowCommercialPlanDropdown(false);
+                                                        navigate("/seller-plans");
+                                                    }}
+                                                >
+                                                    For Sellers
+                                                </button>
+                                            </div>
+                                        )}
+                                    </div>
+                     <div className="profile-plan-dropdown">
+                                        <button
+                                            type="button"
+                                            onClick={() => setShowDashboardDropdown((prev) => !prev)}
+                                        >
+                                            My Dashboard
+                                            <span>{showDashboardDropdown ? "▲" : "▼"}</span>
+                                        </button>
+
+                                        {showDashboardDropdown && (
+                                            <div className="plan-dropdown-menu">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        setProfileOpen(false);
+                                                        setShowDashboardDropdown(false);
+                                                        navigate("/timeline");
+                                                    }}
+                                                >
+                                                    Timeline
+                                                </button>
+
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        setProfileOpen(false);
+                                                        setShowDashboardDropdown(false);
+                                                        navigate("/shortlist");
+                                                    }}
+                                                >
+                                                    Shortlist
+                                                </button>
+
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        setProfileOpen(false);
+                                                        setShowDashboardDropdown(false);
+                                                        navigate("/property-visits");
+                                                    }}
+                                                >
+                                                    Property Visits
+                                                </button>
+                                            </div>
+                                        )}
+                                    </div>
+
+                                    <div className="my-listing-dropdown">
+                                        <button
+                                            type="button"
+                                            onClick={() => setMyListingOpen(!myListingOpen)}
+                                        >
+                                            My Listing
+                                            <span>{myListingOpen ?  "▲" : "▼"}</span>
+                                        </button>
+
+                                        {myListingOpen && (
+                                            <div className="my-listing-submenu">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        setProfileOpen(false);
+                                                        setMyListingOpen(false);
+                                                        navigate("/post-property");
+                                                    }}
+                                                >
+                                                    My Properties
+                                                </button>
+
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        setProfileOpen(false);
+                                                        setMyListingOpen(false);
+                                                        navigate("/interested-properties");
+                                                    }}
+                                                >
+                                                    Interested in Your Properties
+                                                </button>
+                                            </div>
+                                        )}
+                                    </div>
+
+                                    <Link to="/rental-agreement" className="rental-agreement-link"  onClick={() => setProfileOpen(false)}>
+                                        My Rental Agreements
+                                    </Link>
+                                    <button type="button" onClick={handleSignOut}>
+                                        Sign Out
+                                    </button>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                ) : (
+                    <>
+                        <Link to="/login" className="divider">Sign up</Link>
+                        <span className="divide"></span>
+                        <Link to="/login">Log in</Link>
+                    </>
+                )}
 
                 <span className="divide"></span>
 
-                <Link to="/login">Log in</Link>
+                                {showFavoriteIcon && (
+                    <Link to="/shortlist" className="navbar-favorite">
+                        <Heart size={15} />
 
-                <span className="divide"></span>
+                    </Link>
+                )}
+
+               
 
                 {/* Menu button */}
                 <button

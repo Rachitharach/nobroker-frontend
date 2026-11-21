@@ -944,3 +944,213 @@
     }
 }
 
+
+/* ==============================
+   PROPERTY DETAILS FORM
+============================== */
+
+.property-details-form {
+  width: 100%;
+  max-width: 720px;
+  margin: 20px auto;
+  padding: 32px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+  box-sizing: border-box;
+  font-family: "Source Sans 3", sans-serif;
+}
+
+/* Heading */
+.property-details-form h2 {
+  margin: 0 0 8px;
+  color: #222222;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+/* Residential · Rent · Bangalore */
+.property-details-form > p {
+  margin: 0 0 28px;
+  padding: 10px 14px;
+  background: #f3f7ff;
+  border-radius: 6px;
+  color: #365b9d;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Field labels */
+.property-details-form label {
+  display: block;
+  margin: 20px 0 8px;
+  color: #333333;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Inputs and dropdowns */
+.property-details-form input,
+.property-details-form select,
+.property-details-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 13px;
+  margin: 0 0 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #222222;
+  font-family: inherit;
+  font-size: 15px;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Dropdown appearance */
+.property-details-form select {
+  cursor: pointer;
+}
+
+/* Focus effect */
+.property-details-form input:focus,
+.property-details-form select:focus,
+.property-details-form textarea:focus {
+  border-color: #1688e8;
+  box-shadow: 0 0 0 3px rgba(22, 136, 232, 0.12);
+}
+
+/* Text area */
+.property-details-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Buttons */
+.property-details-form .listing-submit,
+.property-details-form .edit-details {
+  min-height: 44px;
+  padding: 11px 24px;
+  margin-top: 24px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.property-details-form .listing-submit {
+  float: right;
+  border: 1px solid #1688e8;
+  background: #1688e8;
+  color: #ffffff;
+}
+
+.property-details-form .listing-submit:hover {
+  background: #0875ce;
+}
+
+.property-details-form .edit-details {
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #333333;
+}
+
+.property-details-form .edit-details:hover {
+  background: #f3f4f6;
+}
+
+/* Clear the button layout */
+.property-details-form::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  .property-details-form {
+    margin: 12px auto;
+    padding: 20px 16px;
+    border-radius: 8px;
+  }
+
+  .property-details-form h2 {
+    font-size: 23px;
+  }
+
+  .property-details-form label {
+    margin-top: 16px;
+  }
+
+  .property-details-form .listing-submit,
+  .property-details-form .edit-details {
+    padding: 10px 16px;
+  }
+}
+
+.pg-room-options {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.pg-room-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.pg-room-option input {
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+}
+
+.error {
+    color: red;
+    font-size: 13px;
+}
+.empty-property-image {
+    display: block;
+    width: 240px;
+    height: 150px;
+    object-fit: contain;
+    margin: 0 auto 20px;
+}
+
+.empty-properties-state {
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: white;
+}
+
+.empty-property-image {
+    width: 270px;
+    height: 175px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.empty-properties-state h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 5px 0 18px;
+}
+
+.empty-properties-state p {
+    font-size: 16px;
+    margin-bottom: 18px;
+}
+
