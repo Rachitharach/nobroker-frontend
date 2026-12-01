@@ -16,6 +16,7 @@ import Payment from "./Pages/Payment"
 import OwnerDetails from "./Pages/OwnerDetails"
 import CommercialTenantPlans from "./components/Navbar/CommercialTenantPlans"
 import Shortlist from "./components/Navbar/Shortlist"
+import ChatAssistant from "./components/ChatAssistant/ChatAssistant";
 
 function App() {
     return (
@@ -107,6 +108,7 @@ function App() {
 
 
             </Routes>
+            <ChatAssistant />
         </BrowserRouter>
     );
 }

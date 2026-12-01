@@ -80,6 +80,8 @@ function Login() {
         setLoading(true);
         setError("");
 
+    console.log("API BASE URL:", api.defaults.baseURL);
+
     //for backend
     api.post("/api/auth/request-otp", { phone: mobile })
 
@@ -224,37 +226,44 @@ function Login() {
                 phone: mobile,
                 otp: enteredOtp,
             })
-                .then((response) => {
-                    const data = response.data;
+.then((response) => {
+    const data = response.data;
 
-                    if (!data.token) {
-                        setError("Token not received from backend.");
-                        return;
-                    }
+    // DEBUG: Check backend response
+    console.log("OTP verification response:", data);
+    console.log("Existing user:", data.isNewUser);
+    console.log("Requires profile:", data.requiresProfile);
+    console.log("User details:", data.user);
 
-                    localStorage.setItem("token", data.token);
+    if (!data.token) {
+        setError("Token not received from backend.");
+        return;
+    }
 
-                    if (data.requiresProfile) {
-                        setName(data.user?.name || "");
-                        setEmail(data.user?.email || "");
-                        setStep("profile");
-                        return;
-                    }
+    localStorage.setItem("token", data.token);
 
-                    if (data.user) {
-                        localStorage.setItem(
-                            "user",
-                            JSON.stringify(data.user)
-                        );
-                    }
+    if (data.requiresProfile) {
+        setName(data.user?.name || "");
+        setEmail(data.user?.email || "");
+        setStep("profile");
+        return;
+    }
 
-                    window.dispatchEvent(new Event("auth-change"));
+    if (data.user) {
+        localStorage.setItem(
+            "user",
+            JSON.stringify(data.user)
+        );
+    }
 
-                    navigate(redirectTo, {
-                        replace: true,
-                        state: returnState,
-                    });
-                })
+    window.dispatchEvent(new Event("auth-change"));
+
+    navigate(redirectTo, {
+        replace: true,
+        state: returnState,
+    });
+})
+                
                 .catch((error) => {
                     setError(
                         error.response?.data?.message ||
