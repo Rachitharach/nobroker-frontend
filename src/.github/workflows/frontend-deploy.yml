@@ -7,7 +7,6 @@ on:
       - frontend
 
 jobs:
-
   build:
     name: Build Frontend
     runs-on: ubuntu-latest
@@ -32,17 +31,15 @@ jobs:
 
       - name: Verify production API URL
         run: |
-          echo "Checking built frontend..."
-
-          if grep -Raq "localhost:5000" dist/; then
-            echo "ERROR: localhost:5000 found in production build"
-            exit 1
-          fi
-
           if grep -Raq "43.204.186.238:5000" dist/; then
             echo "SUCCESS: Production API URL found"
           else
             echo "ERROR: Production API URL not found"
+            exit 1
+          fi
+
+          if grep -Raq "localhost:5000" dist/; then
+            echo "ERROR: localhost URL found in production build"
             exit 1
           fi
 
@@ -56,6 +53,9 @@ jobs:
     name: Test Frontend
     runs-on: ubuntu-latest
     needs: build
+
+    env:
+      VITE_API_URL: http://43.204.186.238:5000
 
     steps:
       - name: Checkout code
@@ -71,8 +71,6 @@ jobs:
 
       - name: Check frontend build
         run: npm run build
-        env:
-          VITE_API_URL: http://43.204.186.238:5000
 
   deploy:
     name: Deploy to Frontend EC2
@@ -85,6 +83,12 @@ jobs:
         with:
           name: frontend-dist
           path: dist/
+
+      - name: Identify deployment machine
+        run: |
+          hostname
+          whoami
+          readlink -f /usr/share/nginx/html
 
       - name: Deploy to Nginx
         run: |
