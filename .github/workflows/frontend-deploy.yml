@@ -11,6 +11,9 @@ jobs:
     name: Build Frontend
     runs-on: ubuntu-latest
 
+    env:
+      VITE_API_URL: http://43.204.186.238:5000
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -23,10 +26,26 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build frontend
+      - name: Build Frontend
         run: npm run build
 
-      - name: Upload dist folder
+      - name: Verify Production API URL
+        run: |
+          echo "Checking production API URL..."
+
+          if grep -Raq "43.204.186.238:5000" dist/; then
+            echo "SUCCESS: Production API URL found"
+          else
+            echo "ERROR: Production API URL not found"
+            exit 1
+          fi
+
+          if grep -Raq "localhost:5000" dist/; then
+            echo "ERROR: localhost URL found"
+            exit 1
+          fi
+
+      - name: Upload Build Files
         uses: actions/upload-artifact@v4
         with:
           name: frontend-dist
@@ -37,6 +56,9 @@ jobs:
     runs-on: ubuntu-latest
     needs: build
 
+    env:
+      VITE_API_URL: http://43.204.186.238:5000
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -49,7 +71,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Check frontend build
+      - name: Test Frontend Build
         run: npm run build
 
   deploy:
@@ -58,12 +80,27 @@ jobs:
     needs: [build, test]
 
     steps:
-      - name: Download build files
+      - name: Download Build Files
         uses: actions/download-artifact@v4
         with:
           name: frontend-dist
           path: dist/
 
+      - name: Identify Deployment Server
+        run: |
+          hostname
+          whoami
+          readlink -f /usr/share/nginx/html
+
       - name: Deploy to Nginx
         run: |
           sudo rsync -av --delete dist/ /usr/share/nginx/html/
+
+      - name: Verify Deployment
+        run: |
+          if grep -Raq "43.204.186.238:5000" /usr/share/nginx/html/assets/; then
+            echo "SUCCESS: Correct API URL deployed"
+          else
+            echo "ERROR: Production API URL not found on EC2"
+            exit 1
+          fi
