@@ -97,9 +97,13 @@ function Login() {
         setTimeLeft(300);
         setStep("otp");
 
-        if (import.meta.env.DEV && data.devOtp) {
-        console.log("Development OTP:", data.devOtp);
-        }
+        // if (import.meta.env.DEV && data.devOtp) {
+        // console.log("Development OTP:", data.devOtp);
+        // }
+
+        if (data.devOtp) {
+    console.log("Development OTP:", data.devOtp);
+}
     })
     .catch((error) => {
         setError(
