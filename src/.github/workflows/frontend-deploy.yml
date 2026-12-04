@@ -30,6 +30,22 @@ jobs:
       - name: Build frontend
         run: npm run build
 
+      - name: Verify production API URL
+        run: |
+          echo "Checking built frontend..."
+
+          if grep -Raq "localhost:5000" dist/; then
+            echo "ERROR: localhost:5000 found in production build"
+            exit 1
+          fi
+
+          if grep -Raq "43.204.186.238:5000" dist/; then
+            echo "SUCCESS: Production API URL found"
+          else
+            echo "ERROR: Production API URL not found"
+            exit 1
+          fi
+
       - name: Upload dist folder
         uses: actions/upload-artifact@v4
         with:
@@ -55,6 +71,8 @@ jobs:
 
       - name: Check frontend build
         run: npm run build
+        env:
+          VITE_API_URL: http://43.204.186.238:5000
 
   deploy:
     name: Deploy to Frontend EC2
@@ -71,3 +89,12 @@ jobs:
       - name: Deploy to Nginx
         run: |
           sudo rsync -av --delete dist/ /usr/share/nginx/html/
+
+      - name: Verify deployed API URL
+        run: |
+          if grep -Raq "43.204.186.238:5000" /usr/share/nginx/html/assets/; then
+            echo "SUCCESS: Correct API URL deployed"
+          else
+            echo "ERROR: Production API URL not found on EC2"
+            exit 1
+          fi
