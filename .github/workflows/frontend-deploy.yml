@@ -41,7 +41,7 @@ jobs:
           fi
 
           if grep -Raq "localhost:5000" dist/; then
-            echo "ERROR: localhost URL found"
+            echo "ERROR: localhost API URL found"
             exit 1
           fi
 
@@ -76,7 +76,7 @@ jobs:
 
   deploy:
     name: Deploy to Frontend EC2
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     needs: [build, test]
 
     steps:
@@ -86,21 +86,54 @@ jobs:
           name: frontend-dist
           path: dist/
 
-      - name: Identify Deployment Server
+      - name: Create Deployment Archive
+        run: tar -czf frontend-dist.tar.gz -C dist .
+
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+          EC2_HOST: ${{ secrets.EC2_HOST }}
         run: |
-          hostname
-          whoami
-          readlink -f /usr/share/nginx/html
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H "$EC2_HOST" >> ~/.ssh/known_hosts
+
+      - name: Copy Build to Frontend EC2
+        env:
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+          EC2_USER: ${{ secrets.EC2_USER }}
+        run: |
+          scp frontend-dist.tar.gz \
+            "$EC2_USER@$EC2_HOST:/home/ec2-user/frontend-dist.tar.gz"
 
       - name: Deploy to Nginx
+        env:
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+          EC2_USER: ${{ secrets.EC2_USER }}
         run: |
-          sudo rsync -av --delete dist/ /usr/share/nginx/html/
+          ssh "$EC2_USER@$EC2_HOST" '
+            set -e
 
-      - name: Verify Deployment
-        run: |
-          if grep -Raq "43.204.186.238:5000" /usr/share/nginx/html/assets/; then
-            echo "SUCCESS: Correct API URL deployed"
-          else
-            echo "ERROR: Production API URL not found on EC2"
-            exit 1
-          fi
+            mkdir -p /home/ec2-user/frontend-deploy
+
+            tar -xzf /home/ec2-user/frontend-dist.tar.gz \
+              -C /home/ec2-user/frontend-deploy
+
+            sudo rsync -av --delete \
+              /home/ec2-user/frontend-deploy/ \
+              /usr/share/nginx/html/
+
+            rm -rf /home/ec2-user/frontend-deploy
+            rm -f /home/ec2-user/frontend-dist.tar.gz
+
+            echo "Checking deployed API URL..."
+
+            if sudo grep -Raq "43.204.186.238:5000" \
+              /usr/share/nginx/html/assets/; then
+              echo "SUCCESS: Frontend deployed with correct API URL"
+            else
+              echo "ERROR: Production API URL not found"
+              exit 1
+            fi
+          '
