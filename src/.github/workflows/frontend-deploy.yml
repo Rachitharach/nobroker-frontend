@@ -31,6 +31,8 @@ jobs:
 
       - name: Verify Production API URL
         run: |
+          echo "Checking production API URL..."
+
           if grep -Raq "43.204.186.238:5000" dist/; then
             echo "SUCCESS: Production API URL found"
           else
@@ -39,7 +41,7 @@ jobs:
           fi
 
           if grep -Raq "localhost:5000" dist/; then
-            echo "ERROR: localhost URL found"
+            echo "ERROR: localhost API URL found"
             exit 1
           fi
 

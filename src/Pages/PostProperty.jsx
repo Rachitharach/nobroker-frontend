@@ -719,7 +719,7 @@ function PostProperty() {
     };
 
 
-            const handleEditProperty = (property) => {
+        const handleEditProperty = (property) => {
             console.log("Editing property:", property);
 
             // Store the existing MongoDB ID
@@ -745,21 +745,30 @@ function PostProperty() {
          
 
             // Clear all property input fields
-            setPropertyDetails((previous) => {
-                const emptyDetails = {};
+setPropertyDetails({
+    apartmentType: property.apartmentType || "",
+    bhkType: property.bhkType || "",
+    furnishing: property.furnishing || "",
+    commercialType: property.commercialType || "",
+    plotArea: property.plotArea || "",
+    plotType: property.plotType || "",
 
-                Object.keys(previous).forEach((key) => {
-                    if (Array.isArray(previous[key])) {
-                        emptyDetails[key] = [];
-                    } else if (typeof previous[key] === "boolean") {
-                        emptyDetails[key] = false;
-                    } else {
-                        emptyDetails[key] = "";
-                    }
-                });
+    pgType: property.pgType || "",
+    roomTypes: property.roomTypes || [],
+    sharingType: property.sharingType || "",
 
-                return emptyDetails;
-            });
+    location: property.location || "",
+    address: property.address || "",
+    area: property.area || "",
+    bathrooms: property.bathrooms || "",
+    floor: property.floor || "",
+    availableFrom: property.availableFrom || "",
+    price: property.price || "",
+    expectedPrice: property.expectedPrice || "",
+    description: property.description || "",
+
+    images: []
+});
 
             // Clear previous validation errors
             setErrors({});
